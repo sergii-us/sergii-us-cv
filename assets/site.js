@@ -90,6 +90,34 @@ if (hero) {
   window.addEventListener('pageshow', resize);
   reduced.addEventListener('change', resize);
   resize();
+
+  if (document.body.classList.contains('story-motion')) {
+    const scenes = [...document.querySelectorAll('.retro,.city-pair,.retail-art,.window-view,.snapshot,.city')];
+    let storyFrame = 0;
+    function drawStories() {
+      storyFrame = 0;
+      if (reduced.matches) return;
+      const viewport = window.innerHeight;
+      const boxes = scenes.map(el => el.getBoundingClientRect());
+      scenes.forEach((el, i) => {
+        const {top, bottom, height} = boxes[i];
+        if (bottom < -height * .2 || top > viewport + height * .2) return;
+        const position = (top + height / 2 - viewport * .43) / (viewport * .5 + height * .35);
+        // Average the two preview curves at each scroll position.
+        const soft = Math.max(-1, Math.min(1, position));
+        const strong = 1.4 * Math.tanh(2 * position);
+        el.style.setProperty('--travel', ((soft + strong) / 2).toFixed(4));
+      });
+    }
+    function scheduleStories() {
+      if (!storyFrame && !reduced.matches) storyFrame = requestAnimationFrame(drawStories);
+    }
+    window.addEventListener('scroll', scheduleStories, { passive: true });
+    window.addEventListener('resize', scheduleStories);
+    window.addEventListener('pageshow', scheduleStories);
+    reduced.addEventListener('change', scheduleStories);
+    scheduleStories();
+  }
 }
 
 const filters = document.querySelector('.selectors');

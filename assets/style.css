@@ -453,3 +453,38 @@ body:not(.home) .closing h2{font-size:clamp(33px,4vw,64px)}
   .selectors button{min-height:37px;padding:.5em .72em}
   .index-head .lead{font-size:18px}
 }
+
+/* Scroll-driven illustrations below the cover. */
+@media (prefers-reduced-motion:no-preference){
+  .story-motion :is(.retro,.city-pair,.retail-art,.window-view,.snapshot,.city){
+    --travel:0;
+    --back:translate3d(0,calc(-3.8% * var(--travel)),0);
+    --front:translate3d(0,calc(6% * var(--travel)),0)
+  }
+  .story-motion :is(.retro,.city-pair,.retail-art)::before{transform:var(--back)}
+  .story-motion .retro img{transform:var(--front) rotate(calc(6deg + 3deg * var(--travel)))}
+  .story-motion .city-pair .newsprint{
+    transform:translate3d(calc(4% * var(--travel)),calc(-6% * var(--travel)),0) rotate(calc(20deg + 5deg * var(--travel)))
+  }
+  .story-motion .city-pair .map{
+    transform:translate3d(calc(-4% * var(--travel)),calc(9% * var(--travel)),0) rotate(calc(-9deg - 4deg * var(--travel)))
+  }
+  .story-motion .retail-art .basket{
+    transform:var(--front) rotate(7deg) translateY(-32%) rotate(calc(-4deg * var(--travel))) translateY(32%)
+  }
+  .story-motion .window-view::before{transform:translate3d(0,calc(-3% * var(--travel)),0)}
+  .story-motion .window-view .casement{
+    overflow:hidden;
+    background:radial-gradient(circle at 65% 35%,#fff6b6 0 12%,transparent 12.2%),linear-gradient(#96d3ff,#ffcd8a 44%,#fc9074) center/96% 96% no-repeat;
+    transform:translate3d(0,calc(3.5% * var(--travel)),0) rotate(calc(-7deg + 1.5deg * var(--travel)))
+  }
+  .story-motion .casement::before{
+    content:"";position:absolute;left:-38.9%;bottom:0;height:78%;aspect-ratio:2060/763;
+    background:url(calgary.webp) center/100% 100% no-repeat;clip-path:inset(0 0 5%);
+    transform:translate3d(calc(5.5% * var(--travel)),1%,0)
+  }
+  .story-motion .casement::after{content:"";position:absolute;inset:0;background:url(casement.svg) center/100% 100% no-repeat}
+  .story-motion .snapshot .polaroid{transform:rotate(-4deg) translateY(-49%) rotate(calc(3.8deg * var(--travel))) translateY(49%)}
+  .story-motion .city::before{transform:translate3d(-50%,calc(22% * var(--travel)),0)}
+  .story-motion .city img{transform-origin:50% 100%;transform:scale(calc(1.026 - .014 * var(--travel)))}
+}
