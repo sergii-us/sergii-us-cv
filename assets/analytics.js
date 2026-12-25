@@ -26,7 +26,7 @@
     load('https://www.googletagmanager.com/gtag/js?id=' + gaId);
   }
 
-  function startReplay() {
+  function startOptionalAnalytics() {
     window.clarity = window.clarity || function () {
       (window.clarity.q = window.clarity.q || []).push(arguments);
     };
@@ -58,7 +58,7 @@
       <p>Allow analytics cookies? <button type="button" aria-expanded="false" aria-controls="analytics-details">Details</button></p>
       <p id="analytics-details" hidden>This site uses <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Analytics</a> and <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Clarity</a>.</p>
     </div>
-    <div class="analytics-actions"><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Accept</button></div>`;
+    <div class="analytics-actions"><button type="button" data-choice="no">Essential only</button><button type="button" data-choice="yes">Accept all</button></div>`;
   document.body.append(panel);
   const buttons = panel.querySelectorAll('[data-choice]');
   const toggle = panel.querySelector('[aria-controls]');
@@ -80,19 +80,26 @@
       toggle.focus({preventScroll: true});
     }
   };
+  function applyChoice(next) {
+    const wasAccepted = choice === 'yes';
+    choice = next;
+    show(choice !== 'yes' && choice !== 'no');
+    const accepted = choice === 'yes';
+    if (wasAccepted === accepted) return;
+    window.gtag('consent', 'update', { analytics_storage: accepted ? 'granted' : 'denied' });
+    if (accepted) startOptionalAnalytics();
+    else revokeCookies();
+  }
   panel.onclick = event => {
     const next = event.target.dataset.choice;
     if (!next) return;
-    const previous = choice;
-    choice = next;
-    try { localStorage.setItem(key, choice); } catch {}
-    show(false);
-    if (previous === next) return;
-    window.gtag('consent', 'update', { analytics_storage: choice === 'yes' ? 'granted' : 'denied' });
-    if (choice === 'yes') startReplay();
-    else if (previous === 'yes') revokeCookies();
+    try { localStorage.setItem(key, next); } catch {}
+    applyChoice(next);
   };
+  window.addEventListener('storage', event => {
+    if (event.key === key && event.newValue !== choice) applyChoice(event.newValue);
+  });
   show(choice !== 'yes' && choice !== 'no');
   startAnalytics();
-  if (choice === 'yes') startReplay();
+  if (choice === 'yes') startOptionalAnalytics();
 })();
