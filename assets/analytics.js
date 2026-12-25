@@ -69,16 +69,14 @@
   }
   toggle.onclick = () => showDetails(details.hidden);
   function show(open) {
+    if (open) showDetails(false);
     panel.hidden = !open;
     settings.setAttribute('aria-expanded', String(open));
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === choice)));
   }
   settings.onclick = () => {
     show(panel.hidden);
-    if (!panel.hidden) {
-      showDetails(true);
-      toggle.focus({preventScroll: true});
-    }
+    if (!panel.hidden) toggle.focus({preventScroll: true});
   };
   function applyChoice(next) {
     const wasAccepted = choice === 'yes';
