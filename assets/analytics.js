@@ -55,9 +55,8 @@
   panel.setAttribute('aria-label', 'Analytics cookies');
   panel.innerHTML = `
     <div class="analytics-copy">
-      <p>Allow analytics cookies and session recordings? <button type="button" aria-expanded="false" aria-controls="analytics-details">Details</button></p>
-      <p id="analytics-details" hidden><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Analytics</a> measures traffic without cookies unless you accept.
-      <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Clarity</a> records sessions only if you accept.</p>
+      <p>Allow analytics cookies? <button type="button" aria-expanded="false" aria-controls="analytics-details">Details</button></p>
+      <p id="analytics-details" hidden>This site uses <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Analytics</a> and <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Clarity</a>.</p>
     </div>
     <div class="analytics-actions"><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Accept</button></div>`;
   document.body.append(panel);
