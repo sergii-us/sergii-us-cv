@@ -14,17 +14,19 @@
     document.head.append(script);
   }
 
-  function start() {
+  function startAnalytics() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', {
-      analytics_storage: 'granted',
+      analytics_storage: choice === 'yes' ? 'granted' : 'denied',
       ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
     window.gtag('js', new Date());
     window.gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
     load('https://www.googletagmanager.com/gtag/js?id=' + gaId);
+  }
 
+  function startReplay() {
     window.clarity = window.clarity || function () {
       (window.clarity.q = window.clarity.q || []).push(arguments);
     };
@@ -32,9 +34,7 @@
     load('https://www.clarity.ms/tag/' + clarityId);
   }
 
-  function stop() {
-    window['ga-disable-' + gaId] = true;
-    window.gtag('consent', 'update', { analytics_storage: 'denied' });
+  function revokeCookies() {
     window.clarity('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
     for (const name of ['_ga', '_ga_' + gaId.slice(2), '_clck', '_clsk']) {
       const expiry = name + '=; Max-Age=0; Path=/; Secure';
@@ -54,12 +54,21 @@
   panel.id = 'analytics-choice';
   panel.setAttribute('aria-label', 'Analytics cookies');
   panel.innerHTML = `
-    <p>May I use <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Analytics</a> to measure visits and
-    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Clarity</a> for heatmaps and session replay?
-    These tools use cookies to help me improve the site. You can change your choice in the footer.</p>
-    <div><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Allow</button></div>`;
+    <div class="analytics-copy">
+      <p>Allow analytics cookies and session recordings? <button type="button" aria-expanded="false" aria-controls="analytics-details">Details</button></p>
+      <p id="analytics-details" hidden><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Analytics</a> measures traffic without cookies unless you accept.
+      <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Clarity</a> records sessions only if you accept.</p>
+    </div>
+    <div class="analytics-actions"><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Accept</button></div>`;
   document.body.append(panel);
-  const buttons = panel.querySelectorAll('button');
+  const buttons = panel.querySelectorAll('[data-choice]');
+  const toggle = panel.querySelector('[aria-controls]');
+  const details = panel.querySelector('#analytics-details');
+  function showDetails(open) {
+    details.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.onclick = () => showDetails(details.hidden);
   function show(open) {
     panel.hidden = !open;
     settings.setAttribute('aria-expanded', String(open));
@@ -67,7 +76,10 @@
   }
   settings.onclick = () => {
     show(panel.hidden);
-    if (!panel.hidden) buttons[0].focus({preventScroll: true});
+    if (!panel.hidden) {
+      showDetails(true);
+      toggle.focus({preventScroll: true});
+    }
   };
   panel.onclick = event => {
     const next = event.target.dataset.choice;
@@ -77,9 +89,11 @@
     try { localStorage.setItem(key, choice); } catch {}
     show(false);
     if (previous === next) return;
-    if (choice === 'yes') start();
-    else if (previous === 'yes') stop();
+    window.gtag('consent', 'update', { analytics_storage: choice === 'yes' ? 'granted' : 'denied' });
+    if (choice === 'yes') startReplay();
+    else if (previous === 'yes') revokeCookies();
   };
   show(choice !== 'yes' && choice !== 'no');
-  if (choice === 'yes') start();
+  startAnalytics();
+  if (choice === 'yes') startReplay();
 })();

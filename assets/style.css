@@ -243,14 +243,16 @@ body:not(.home) .closing h2{font-size:clamp(33px,4vw,64px)}
 .analytics-settings{display:block;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:0 0 22px}
 #analytics-choice{
   position:fixed;z-index:9;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  display:flex;align-items:center;gap:20px;width:min(780px,calc(100% - 28px));max-height:85svh;overflow:auto;
-  background:var(--ink);color:var(--paper);padding:18px 22px;border-radius:16px;box-shadow:0 5px 25px #17171426;
+  display:flex;align-items:center;gap:18px;width:max-content;max-width:min(680px,calc(100% - 28px));max-height:85svh;overflow:auto;
+  background:var(--ink);color:var(--paper);padding:12px 14px 12px 20px;border-radius:16px;box-shadow:0 5px 25px #17171426;
   font:500 14px/1.4 var(--sans);letter-spacing:-.01em
 }
-#analytics-choice a{text-decoration:underline;text-underline-offset:2px}
-#analytics-choice div{display:flex;gap:8px}
-#analytics-choice button{border:1px solid var(--paper);border-radius:24px;font-weight:700;min-width:88px;padding:10px 16px;flex:1}
-#analytics-choice button:is(:hover,[aria-pressed=true]){background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+#analytics-choice a,.analytics-copy button{text-decoration:underline;text-underline-offset:3px}
+.analytics-copy button{color:var(--yellow);margin-left:4px}
+#analytics-details{margin-top:8px}
+.analytics-actions{display:flex;gap:8px}
+.analytics-actions button{border:1px solid var(--paper);border-radius:24px;font-weight:700;min-width:88px;padding:10px 16px;flex:1}
+.analytics-actions button:is(:hover,[aria-pressed=true]){background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 @media(max-width:670px){
   #analytics-choice{flex-direction:column;align-items:stretch;padding:16px;gap:12px}
 }
