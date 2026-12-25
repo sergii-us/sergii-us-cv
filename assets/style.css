@@ -5,6 +5,7 @@
 @font-face{font-family:"DM Sans";font-weight:800;src:url(fonts/dm-sans-extrabold.ttf) format("truetype");font-display:swap}
 
 :root{
+  color-scheme:only light;
   --paper:#fffaed; --ink:#171714; --blue:#2c41e6; --yellow:#ffca14;
   --sans:"DM Sans",Arial,sans-serif; --pen:Caveat,cursive; --poster:Anton,Impact,sans-serif;
   --pad:5vw; --section:clamp(80px,8.3vw,160px);
@@ -48,6 +49,7 @@ nav a:not(.linkedin):is(:hover,[aria-current]),.back:hover,.top:hover{text-decor
 }
 .name{position:absolute;left:4.1%;top:14.2%;width:91.8%;height:clamp(30%,27vw,46%);color:#14140f}
 .name text{font:400 300px var(--poster);letter-spacing:-8px;fill:currentColor}
+.hero .name text::selection{background-color:transparent;color:var(--blue);fill:var(--blue)}
 .portrait{position:absolute;bottom:-3px;left:50%;height:min(69%,49vw);width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
 .intro{position:absolute;left:var(--pad);bottom:13.5%;width:24%;font-size:clamp(20px,min(1.86vw,3.25svh),40px);font-weight:700;line-height:1.115;letter-spacing:-.055em;text-wrap:balance}
 .hello{position:absolute;right:6%;top:62.5%;font:700 clamp(26px,min(2.6vw,4.5svh),54px)/.88 var(--pen);color:#18170f;transform:rotate(-7deg);text-align:center}
