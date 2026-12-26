@@ -1,5 +1,12 @@
 const hero = document.querySelector('.hero-calgary');
-if (hero) {
+// Keep iPhone Safari's scroll animations off the JavaScript frame loop.
+if (hero && /iPhone.*Version\/.*Safari\//.test(navigator.userAgent)
+    && CSS.supports('animation-timeline: scroll(root block)')
+    && CSS.supports('animation-range: 0px 100cqh')
+    && CSS.supports('view-timeline-name: --story')) {
+  document.body.classList.add('native-scroll');
+  hero.querySelector('.panorama').hidden = false;
+} else if (hero) {
   const name = hero.querySelector('.name');
   const photo = hero.querySelector('.portrait');
   const sky = hero.querySelector('.panorama');

@@ -507,3 +507,116 @@ body:not(.home) .closing h2{font-size:clamp(33px,4vw,64px)}
   .story-motion .city::before{transform:translate3d(-50%,calc(22% * var(--travel)),0)}
   .story-motion .city img{transform-origin:50% 100%;transform:scale(calc(1.026 - .014 * var(--travel)))}
 }
+
+/* iPhone Safari. Measure travel against the cover, independent of the address bar. */
+.native-scroll .hero{
+  container-type:size;
+  --sky:13cqh;--visible:26.5cqh;--start-x:-14.5cqw;--end-x:-19cqw;
+  --sun-x:72.6%;--sun-start:46cqh;--sun-end:45.4cqh;--portrait-y:12cqh;
+  --copy-y:-2cqh;--fade-end:29.6cqh
+}
+@media(min-width:761px) and (aspect-ratio > 6/5){
+  .native-scroll .hero{
+    --sky:29cqh;--visible:17.4cqh;--start-x:0px;--end-x:-3.2cqw;
+    --sun-x:65.4%;--sun-start:45.5cqh;--sun-end:42.5cqh;--portrait-y:34.3cqh;
+    --copy-y:-15cqh;--fade-end:16.1cqh
+  }
+}
+.native-scroll .panorama{opacity:.86;transform:translateY(var(--sky))}
+.native-scroll .panorama img{
+  transform:translate(calc(-50% + var(--start-x)),calc(max(0px,78% - var(--visible)) - var(--sky)))
+}
+.native-scroll .sun{
+  left:var(--sun-x);transform:translate(-50%,calc(-50% + var(--sun-start))) scale(.84)
+}
+@media(prefers-reduced-motion:no-preference){
+  .native-scroll .hero{
+    --rise:cubic-bezier(.333333,0,.666667,1);
+    --glide:cubic-bezier(.333333,.666667,.666667,1)
+  }
+  .native-scroll .hero :where(.panorama,.panorama img,.sun,.name,.portrait,.intro,.hello,.ring){
+    animation-duration:auto;
+    animation-fill-mode:both;
+    animation-timeline:scroll(root block);
+    animation-timing-function:var(--rise);
+    animation-range:0px 41.5cqh
+  }
+  .native-scroll .panorama{animation-name:sky-rise}
+  .native-scroll .panorama img{animation-name:skyline-rise}
+  .native-scroll .sun{animation-name:sun-rise}
+  .native-scroll .hero :is(.name,.ring){
+    animation-timing-function:var(--glide);
+    animation-range:0px 100cqh
+  }
+  .native-scroll .name{animation-name:name-rise}
+  .native-scroll .ring{animation-name:ring-turn}
+  .native-scroll .portrait{
+    animation-name:portrait-drift,portrait-zoom;
+    animation-timing-function:var(--rise),var(--glide);
+    animation-range:0px 41.5cqh,0px 100cqh
+  }
+  .native-scroll .hero :is(.intro,.hello){
+    animation-name:copy-rise,copy-fade;
+    animation-range:0px 41.5cqh,2.6cqh var(--fade-end)
+  }
+  .native-scroll .hero .hello{animation-name:hello-rise,copy-fade}
+  @keyframes sky-rise{to{opacity:1;transform:translateY(0)}}
+  @keyframes skyline-rise{to{transform:translate(calc(-50% + var(--end-x)),0)}}
+  @keyframes sun-rise{to{transform:translate(-50%,calc(-50% + var(--sun-end))) scale(1.14)}}
+  @keyframes name-rise{to{transform:translateY(-9.6cqh) scale(1.056)}}
+  @keyframes ring-turn{to{transform:rotate(-186deg)}}
+  @keyframes portrait-drift{from{translate:0 0}to{translate:-2.7cqw 0}}
+  @keyframes portrait-zoom{to{transform:translateX(-50%) translateY(var(--portrait-y)) scale(1.155)}}
+  @keyframes copy-rise{to{transform:translateY(var(--copy-y))}}
+  @keyframes hello-rise{to{transform:translateY(-13cqh) rotate(-7deg)}}
+  @keyframes copy-fade{to{opacity:0}}
+
+  /* Each illustration drives its own layers. Animate transforms directly. */
+  .native-scroll .place{overflow:clip} /* Keep the viewport as the city's scroll container. */
+  .native-scroll :is(.retro,.city-pair,.retail-art,.window-view,.snapshot,.city){
+    view-timeline-name:--story
+  }
+  .native-scroll :is(.retro,.city-pair,.retail-art,.window-view,.casement,.city)::before,
+  .native-scroll :is(.retro img,.newsprint,.map,.basket,.casement,.polaroid,.city img){
+    animation-duration:auto;
+    animation-fill-mode:both;
+    animation-timing-function:linear(0,.014,.075,.153,.264,.414,.586,.736,.847,.925,1);
+    animation-timeline:--story
+  }
+  .native-scroll :is(.retro,.city-pair,.retail-art)::before{animation-name:disc-slide}
+  .native-scroll .retro img{animation-name:computer-slide}
+  .native-scroll .newsprint{animation-name:paper-slide}
+  .native-scroll .map{animation-name:map-slide}
+  .native-scroll .basket{animation-name:basket-swing}
+  .native-scroll .window-view::before{animation-name:window-disc}
+  .native-scroll .casement{animation-name:window-tilt}
+  .native-scroll .casement::before{animation-name:window-pan}
+  .native-scroll .polaroid{animation-name:photo-swing}
+  .native-scroll .city::before{animation-name:city-sun}
+  .native-scroll .city img{animation-name:city-zoom}
+  @keyframes disc-slide{from{transform:translateY(-4.56%)}to{transform:translateY(4.56%)}}
+  @keyframes computer-slide{
+    from{transform:translateY(7.2%) rotate(9.6deg)}to{transform:translateY(-7.2%) rotate(2.4deg)}
+  }
+  @keyframes paper-slide{
+    from{transform:translate(4.8%,-7.2%) rotate(26deg)}to{transform:translate(-4.8%,7.2%) rotate(14deg)}
+  }
+  @keyframes map-slide{
+    from{transform:translate(-4.8%,10.8%) rotate(-13.8deg)}to{transform:translate(4.8%,-10.8%) rotate(-4.2deg)}
+  }
+  @keyframes basket-swing{
+    from{transform:translateY(7.2%) rotate(7deg) translateY(-32%) rotate(-4.8deg) translateY(32%)}
+    to{transform:translateY(-7.2%) rotate(7deg) translateY(-32%) rotate(4.8deg) translateY(32%)}
+  }
+  @keyframes window-disc{from{transform:translateY(-3.6%)}to{transform:translateY(3.6%)}}
+  @keyframes window-tilt{
+    from{transform:translateY(4.2%) rotate(-5.2deg)}to{transform:translateY(-4.2%) rotate(-8.8deg)}
+  }
+  @keyframes window-pan{from{transform:translate(6.6%,1%)}to{transform:translate(-6.6%,1%)}}
+  @keyframes photo-swing{
+    from{transform:rotate(-4deg) translateY(-49%) rotate(4.56deg) translateY(49%)}
+    to{transform:rotate(-4deg) translateY(-49%) rotate(-4.56deg) translateY(49%)}
+  }
+  @keyframes city-sun{from{transform:translate(-50%,26.4%)}to{transform:translate(-50%,-26.4%)}}
+  @keyframes city-zoom{from{transform:scale(1.0092)}to{transform:scale(1.0428)}}
+}
